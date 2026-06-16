@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reloj Python</title>
+    <style>
+        body { 
+            background: #0f0c29; 
+            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            color: white; font-family: sans-serif; 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; margin: 0; 
+        }
+        .card { 
+            text-align: center; background: rgba(255,255,255,0.1); 
+            padding: 50px; border-radius: 20px; backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        #reloj { font-size: 5rem; font-weight: bold; text-shadow: 0 0 20px #00d2ff; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Hora del Servidor</h1>
+        <div id="reloj">00:00:00</div>
+    </div>
+    <script>
+        function update() {
+            fetch('/api/hora')
+                .then(r => r.json())
+                .then(d => document.getElementById('reloj').innerText = d.hora);
+        }
+        setInterval(update, 1000);
+        update();
+    </script>
+</body>
+</html>
